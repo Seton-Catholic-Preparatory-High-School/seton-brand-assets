@@ -1,0 +1,113 @@
+/* ==========================================================================
+   SETON CATHOLIC PREPARATORY - GLOBAL DESIGN TOKENS & BASE STYLES
+   Source: Brand Identity Style Guide (Updated Nov. 2022)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* --- Primary Brand Palette --- */
+  --scp-red: #B71234;          /* Pantone 200 C | RGB(183, 18, 52) */
+  --scp-red-dark: #8E0E28;     /* UI Hover/Active state */
+  --scp-gold: #F0AB00;         /* Pantone 130 C | RGB(240, 171, 0) - Note: Corrected from PDF 'O' typo */
+  --scp-gold-light: #FFD15C;   /* UI Highlight/Tint */
+
+  /* --- Secondary Support Palette (Warm Clays) --- */
+  --scp-clay-dark: #AAA38E;    /* Pantone 7536 C | Borders, muted icons */
+  --scp-clay-mid: #BEB9A6;     /* Pantone 7535 C | Secondary surfaces, dividers */
+  --scp-clay-light: #CECABC;   /* Pantone 7534 C | Subtle card backgrounds */
+
+  /* --- Neutral UI Surfaces & Text --- */
+  --scp-bg-page: #F9F8F6;
+  --scp-bg-surface: #FFFFFF;
+  --scp-text-primary: #1F1F1F;
+  --scp-text-muted: #59564E;
+  --scp-text-inverse: #FFFFFF;
+
+  /* --- Functional Status Colors --- */
+  --scp-status-success: #2E7D32;
+  --scp-status-warning: #ED6C02;
+  --scp-status-error: #B71234;
+
+  /* --- Typography (Style Guide Pg. 32) --- */
+  /* Open Sans is mandated for online body copy; Montserrat/Libre Baskerville serve as web-safe fallbacks for Nexa/Gazette */
+  --font-display: 'Nexa Bold', 'Montserrat', sans-serif;
+  --font-serif: 'Gazette LT Std', 'Libre Baskerville', Georgia, serif;
+  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* --- Spacing, Radii & Elevation --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --transition-fast: 150ms ease-in-out;
+}
+
+/* --- Global Resets & Base Typography --- */
+body {
+  font-family: var(--font-body);
+  color: var(--scp-text-primary);
+  background-color: var(--scp-bg-page);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, .scp-headline {
+  font-family: var(--font-display);
+  color: var(--scp-red);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 0;
+}
+
+h2, h3, .scp-subhead {
+  font-family: var(--font-serif);
+  color: var(--scp-text-primary);
+}
+
+/* --- Standard UI Components --- */
+.scp-navbar {
+  background-color: var(--scp-red);
+  color: var(--scp-text-inverse);
+  border-bottom: 4px solid var(--scp-gold);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scp-btn-primary {
+  background-color: var(--scp-red);
+  color: var(--scp-text-inverse);
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.scp-btn-primary:hover {
+  background-color: var(--scp-red-dark);
+}
+
+.scp-btn-accent {
+  background-color: var(--scp-gold);
+  color: #1F1F1F;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.scp-card {
+  background-color: var(--scp-bg-surface);
+  border: 1px solid var(--scp-clay-mid);
+  border-top: 3px solid var(--scp-red);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+}
